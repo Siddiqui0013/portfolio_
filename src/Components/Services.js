@@ -1,5 +1,5 @@
 import React from 'react';
-import { FiCheck, FiCpu, FiLayers } from 'react-icons/fi';
+import { FiCheck } from 'react-icons/fi';
 import { SERVICES } from '../data/portfolioData';
 
 const Services = () => {
