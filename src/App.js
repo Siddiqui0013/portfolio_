@@ -1,51 +1,49 @@
-import { Route, Routes } from "react-router-dom";
-import { useEffect, useState } from "react";
-import Nav from './Components/Navbar';
-import Footer from "./Components/Footer";
-import Home from "./Components/Home";
-import About from "./Components/About";
-import Project from "./Components/Projects";
-import HashLoader from "react-spinners/HashLoader";
+import React, { useEffect } from 'react';
+import Navbar from './Components/Navbar';
+import Hero from './Components/Hero';
+import Services from './Components/Services';
+import Projects from './Components/Projects';
+import Experience from './Components/Experience';
+import About from './Components/About';
+import Contact from './Components/Contact';
+import Footer from './Components/Footer';
 
+const LEGACY_PATH_MAP = {
+  '/about': 'about',
+  '/project': 'work',
+  '/projects': 'work',
+  '/services': 'services',
+  '/experience': 'experience',
+  '/contact': 'contact',
+};
 
 function App() {
-  const[Loading,SetLoading]=useState(true);
+  useEffect(() => {
+    const normalizedPath = window.location.pathname.toLowerCase();
+    const targetId = LEGACY_PATH_MAP[normalizedPath];
 
-  useEffect(()=>{
-    SetLoading(true)
+    if (targetId) {
+      const targetEl = document.getElementById(targetId);
+      if (targetEl) {
+        targetEl.scrollIntoView({ behavior: 'smooth' });
+      }
+      window.history.replaceState(null, '', `/#${targetId}`);
+    }
+  }, []);
 
-    setTimeout(()=>{
-    SetLoading(false)}
-    ,1500)
-  },[])  
-  
   return (
-    <>
-      {Loading ? (
-      <div className="loader"> 
-        <HashLoader
-          color={'#00FFFF'}
-          loading={true}
-          size={100}
-          aria-label="Loading Spinner"
-          data-testid="loader"
-        />
-      </div>
-      ):(
-      <div>
-
-      <Nav/>
-
-      <Routes>
-        <Route path="/" element={<Home/>} />
-        <Route path="/About" element={<About/>}/>
-        <Route path="/Project" element={<Project/>}/>
-      </Routes>
-      
-      <Footer/>
-      </div>
-      )}  
-    </>
+    <div className="app-shell">
+      <Navbar />
+      <main>
+        <Hero />
+        <Services />
+        <Projects />
+        <Experience />
+        <About />
+        <Contact />
+      </main>
+      <Footer />
+    </div>
   );
 }
 

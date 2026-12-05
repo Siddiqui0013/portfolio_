@@ -1,60 +1,69 @@
 import React from 'react';
-import Skills from './Skills.js';
-import Tilt from 'react-parallax-tilt';
-import Lottie from "lottie-react"
-import Coder from '../LottieFiles/coder.json';
+import { FiDownload } from 'react-icons/fi';
+import { PROCESS_STEPS, PROFILE } from '../data/portfolioData';
+import ProfileAvatar from './ProfileAvatar';
+import resumePdf from './Resume.pdf';
 
 const About = () => {
   return (
-    <>
-      <div className='AboutPage'>
-        <div className='AboutText'>
-          <h1 className='AboutTextHeading'>About Me</h1>
-
-          <b>AI Engineer</b> | <b>Full-Stack Developer</b>
-
-          <br/><br/>
-
-          Currently pursuing <b>MS in Artificial Intelligence</b>, transitioning from full-stack development to building intelligent systems.
-
-          <br/><br/>
-
-          I have 3+ years of experience developing scalable web and mobile applications using modern technologies like React, Node.js, and React Native.
-
-          <br/><br/>
-
-          Now focused on <b>Machine Learning, AI systems, and data-driven applications</b>—combining strong engineering fundamentals with intelligent solutions.
-{/* 
-          <br/><br/>
-
-          Let’s build smarter, not just bigger 🚀 */}
+    <section id="about" className="section">
+      <div className="container">
+        <div className="section-header">
+          <span className="eyebrow">About &amp; Workflow</span>
+          <h2 className="section-title">Engineering partner, not just a code contractor</h2>
         </div>
 
-        <div>
-          <Tilt>
-            <Lottie 
-              className="illustration" 
-              animationData={Coder} 
-              loop={true} 
-            />
-          </Tilt>
+        <div className="about-grid">
+          <div className="about-copy">
+            <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+              <ProfileAvatar variant="compact" />
+              <div>
+                <div style={{ fontWeight: 700, fontSize: 17, color: 'var(--text)' }}>
+                  {PROFILE.name}
+                </div>
+                <div style={{ fontSize: 13.5, color: 'var(--accent-bright)' }}>{PROFILE.role}</div>
+              </div>
+            </div>
+
+            <p>
+              I&apos;m a <strong>Full-Stack Developer</strong> with <strong>3+ years</strong> of
+              production experience building web applications with React, Next.js, Node.js, FastAPI,
+              and cloud services, currently pursuing an <strong>MS in Artificial Intelligence</strong>.
+            </p>
+
+            <p>
+              Whether you&apos;re launching a SaaS MVP from scratch or adding reliable LLM and
+              computer-vision workflows to an existing platform, I handle architecture, API design,
+              UI polish, and deployment with clear async communication.
+            </p>
+
+            <div className="about-cta">
+              <a
+                href={resumePdf}
+                download="Muhammad_Asif_Resume.pdf"
+                className="btn btn--secondary"
+              >
+                <FiDownload aria-hidden="true" />
+                <span>Download Resume (PDF)</span>
+              </a>
+            </div>
+          </div>
+
+          <div className="process-list">
+            {PROCESS_STEPS.map((item) => (
+              <div key={item.step} className="process-card">
+                <span className="process-card__num">{item.step}</span>
+                <div>
+                  <h3 className="process-card__title">{item.title}</h3>
+                  <p className="process-card__desc">{item.description}</p>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
-      
-      <h1 className='SkillsHeading'>Core Skills</h1>
-      <div className='skills'>
-        <Skills skill='TypeScript' />
-        <Skills skill='JavaScript' />
-        <Skills skill='Python' />
-        <Skills skill='Node.js' />
-        <Skills skill='AI / Machine Learning' />
-        <Skills skill='React' />
-        <Skills skill='MongoDb' />
-        <Skills skill='Tailwind' />
-        <Skills skill='GitHub' />
-      </div>
-    </>
-  )
-}
+    </section>
+  );
+};
 
 export default About;

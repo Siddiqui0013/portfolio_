@@ -1,52 +1,119 @@
-import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
-import { AiOutlineHome } from "react-icons/ai";
-import { BsPerson, BsCodeSlash } from "react-icons/bs";
-import { CgFileDocument } from "react-icons/cg";
-import classNames from 'classnames';
-import pdf from '../Components/Resume.pdf';
+import React, { useEffect, useState } from 'react';
+import { FiDownload, FiMenu, FiX } from 'react-icons/fi';
+import { PROFILE } from '../data/portfolioData';
+import resumePdf from './Resume.pdf';
 
-const Nav = () => {
-    const [navbarBlur, setNavbarBlur] = useState(false);
-    const [menuOpen, setMenuOpen] = useState(false);
+const NAV_ITEMS = [
+  { label: 'Services', href: '#services' },
+  { label: 'Work', href: '#work' },
+  { label: 'Experience', href: '#experience' },
+  { label: 'About', href: '#about' },
+];
 
-    useEffect(() => {
-        const handleScroll = () => {
-            setNavbarBlur(window.scrollY >= 20);
-        };
+const Navbar = () => {
+  const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
 
-        window.addEventListener('scroll', handleScroll);
-        return () => {
-            window.removeEventListener('scroll', handleScroll);
-        };
-    }, []);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 16);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
-    const toggleMenu = () => {
-        setMenuOpen(!menuOpen);
-    };
-
-    const closeMenu = () => {
+  useEffect(() => {
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') {
         setMenuOpen(false);
+      }
     };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
 
-    return (
-        <nav className={classNames('Navbar', { blur: navbarBlur })}>
-            <h1 title='Reload' onClick={() => window.location.reload(true)} className='Logo'>Portfolio</h1>
-            <div className='Hamburger' onClick={toggleMenu}>
-                <span className={classNames('bar', { barOne: menuOpen })}></span>
-                <span className={classNames('bar', { barTwo: menuOpen })}></span>
-                <span className={classNames('bar', { barThree: menuOpen })}></span>
-            </div>
-            <ul className={classNames('NavbarLinks', { showNavbar: menuOpen })}>
-                <li onClick={closeMenu}><Link to="/"><AiOutlineHome /> Home</Link></li>
-                <li onClick={closeMenu}><Link to="/About"><BsPerson /> About</Link></li>
-                <li onClick={closeMenu}><Link to="/Project"><BsCodeSlash /> Project</Link></li>
-                <li onClick={closeMenu}>
-                    <a href={pdf} download="Muhammad Asif"><CgFileDocument /> Resume</a>
+  const closeMenu = () => setMenuOpen(false);
+
+  return (
+    <>
+      <header className={`navbar ${scrolled ? 'navbar--scrolled' : ''}`}>
+        <div className="container navbar__inner">
+          <a href="#top" className="navbar__brand" onClick={closeMenu}>
+            <span>{PROFILE.shortName}</span>
+          </a>
+
+          <nav className="navbar__nav" aria-label="Primary navigation">
+            <ul className="navbar__links">
+              {NAV_ITEMS.map((item) => (
+                <li key={item.href}>
+                  <a href={item.href} className="navbar__link">
+                    {item.label}
+                  </a>
                 </li>
+              ))}
+              <li>
+                <a
+                  href={resumePdf}
+                  download="Muhammad_Asif_Resume.pdf"
+                  className="navbar__link"
+                >
+                  <FiDownload aria-hidden="true" />
+                  <span>Resume</span>
+                </a>
+              </li>
             </ul>
-        </nav>
-    );
-}
 
-export default Nav;
+            <div className="navbar__actions">
+              <a href="#contact" className="btn btn--primary btn--sm">
+                Hire Me
+              </a>
+            </div>
+          </nav>
+
+          <button
+            type="button"
+            className="navbar__toggle"
+            aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen((prev) => !prev)}
+          >
+            {menuOpen ? <FiX /> : <FiMenu />}
+          </button>
+        </div>
+      </header>
+
+      <div
+        className={`mobile-drawer ${menuOpen ? 'mobile-drawer--open' : ''}`}
+        aria-hidden={!menuOpen}
+      >
+        {NAV_ITEMS.map((item) => (
+          <a
+            key={item.href}
+            href={item.href}
+            className="mobile-drawer__link"
+            onClick={closeMenu}
+          >
+            {item.label}
+          </a>
+        ))}
+        <a
+          href={resumePdf}
+          download="Muhammad_Asif_Resume.pdf"
+          className="mobile-drawer__link"
+          onClick={closeMenu}
+        >
+          Resume (PDF)
+        </a>
+        <a
+          href="#contact"
+          className="btn btn--primary"
+          style={{ marginTop: '12px' }}
+          onClick={closeMenu}
+        >
+          Start a Project
+        </a>
+      </div>
+    </>
+  );
+};
+
+export default Navbar;

@@ -1,18 +1,56 @@
 import React from 'react';
-import {FaGithub, FaLinkedin} from "react-icons/fa";
-import {GrMail} from "react-icons/gr";
+import { FiGithub, FiLinkedin, FiMail } from 'react-icons/fi';
+import { PROFILE } from '../data/portfolioData';
 
 const Footer = () => {
+  const currentYear = new Date().getFullYear();
+
   return (
-    <footer>
-      <h4>Copyright &copy; 2024</h4>
-      <div className='footerLinks'>
-        <a href="https://github.com/siddiqui0013" target='_blank' rel='noreferrer'><FaGithub/></a>
-        <a href="https://linkedin.com/in/asif-tahir-198044275" target='_blank' rel='noreferrer'><FaLinkedin/></a>
-        <a href='mailTo:asifm8702@gmail.com' target='_blank' rel='noreferrer'><GrMail/></a>
+    <footer className="footer">
+      <div className="container footer__inner">
+        <p className="footer__copy">
+          &copy; {currentYear} {PROFILE.name}.
+        </p>
+
+        <div className="footer__links">
+          <a href="#services" className="footer__link">
+            Services
+          </a>
+          <a href="#work" className="footer__link">
+            Work
+          </a>
+          <a href="#contact" className="footer__link">
+            Contact
+          </a>
+          <a
+            href={PROFILE.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="footer__link"
+            aria-label="GitHub profile"
+          >
+            <FiGithub aria-hidden="true" />
+          </a>
+          <a
+            href={PROFILE.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="footer__link"
+            aria-label="LinkedIn profile"
+          >
+            <FiLinkedin aria-hidden="true" />
+          </a>
+          <a
+            href={`mailto:${PROFILE.email}`}
+            className="footer__link"
+            aria-label="Send email"
+          >
+            <FiMail aria-hidden="true" />
+          </a>
+        </div>
       </div>
     </footer>
-  )
-}
+  );
+};
 
-export default Footer
+export default Footer;
