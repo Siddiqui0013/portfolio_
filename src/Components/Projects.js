@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { FiArrowUpRight, FiGithub, FiLock, FiShield, FiX } from 'react-icons/fi';
+import { FiArrowUpRight, FiGithub, FiLock, FiX } from 'react-icons/fi';
 import { PROJECTS } from '../data/portfolioData';
 
 const FILTERS = ['All', 'Full-Stack', 'AI Systems'];

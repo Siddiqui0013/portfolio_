@@ -2,11 +2,6 @@ import React from 'react';
 import { FiCheck, FiCpu, FiLayers } from 'react-icons/fi';
 import { SERVICES } from '../data/portfolioData';
 
-const SERVICE_ICONS = {
-  layers: <FiLayers aria-hidden="true" />,
-  cpu: <FiCpu aria-hidden="true" />,
-};
-
 const Services = () => {
   return (
     <section id="services" className="section">
